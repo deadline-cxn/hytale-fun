@@ -1,0 +1,7 @@
+{
+  "Group": "Test.Group",
+  "Name": "TestPlugin",
+  "Version": "0.2.2",
+  "Main": "com.example.plugin.TrashRoleplayInit",
+  "IncludesAssetPack": true
+}

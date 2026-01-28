@@ -1,0 +1,112 @@
+<html>
+<head>
+<title>RpProfileInteraction.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #6aab73;}
+.s4 { color: #7a7e85;}
+</style>
+</head>
+<body bgcolor="#191a1c">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+RpProfileInteraction.java</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">pages</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">hypixel</span><span class="s2">.</span><span class="s1">hytale</span><span class="s2">.</span><span class="s1">codec</span><span class="s2">.</span><span class="s1">Codec</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">hypixel</span><span class="s2">.</span><span class="s1">hytale</span><span class="s2">.</span><span class="s1">codec</span><span class="s2">.</span><span class="s1">KeyedCodec</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">hypixel</span><span class="s2">.</span><span class="s1">hytale</span><span class="s2">.</span><span class="s1">codec</span><span class="s2">.</span><span class="s1">builder</span><span class="s2">.</span><span class="s1">BuilderCodec</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">hypixel</span><span class="s2">.</span><span class="s1">hytale</span><span class="s2">.</span><span class="s1">component</span><span class="s2">.</span><span class="s1">Ref</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">hypixel</span><span class="s2">.</span><span class="s1">hytale</span><span class="s2">.</span><span class="s1">component</span><span class="s2">.</span><span class="s1">Store</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">hypixel</span><span class="s2">.</span><span class="s1">hytale</span><span class="s2">.</span><span class="s1">protocol</span><span class="s2">.</span><span class="s1">packets</span><span class="s2">.</span><span class="s1">interface_</span><span class="s2">.</span><span class="s1">CustomPageLifetime</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">hypixel</span><span class="s2">.</span><span class="s1">hytale</span><span class="s2">.</span><span class="s1">protocol</span><span class="s2">.</span><span class="s1">packets</span><span class="s2">.</span><span class="s1">interface_</span><span class="s2">.</span><span class="s1">CustomUIEventBindingType</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">hypixel</span><span class="s2">.</span><span class="s1">hytale</span><span class="s2">.</span><span class="s1">protocol</span><span class="s2">.</span><span class="s1">packets</span><span class="s2">.</span><span class="s1">interface_</span><span class="s2">.</span><span class="s1">Page</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">hypixel</span><span class="s2">.</span><span class="s1">hytale</span><span class="s2">.</span><span class="s1">server</span><span class="s2">.</span><span class="s1">core</span><span class="s2">.</span><span class="s1">Message</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">hypixel</span><span class="s2">.</span><span class="s1">hytale</span><span class="s2">.</span><span class="s1">server</span><span class="s2">.</span><span class="s1">core</span><span class="s2">.</span><span class="s1">entity</span><span class="s2">.</span><span class="s1">entities</span><span class="s2">.</span><span class="s1">Player</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">hypixel</span><span class="s2">.</span><span class="s1">hytale</span><span class="s2">.</span><span class="s1">server</span><span class="s2">.</span><span class="s1">core</span><span class="s2">.</span><span class="s1">entity</span><span class="s2">.</span><span class="s1">entities</span><span class="s2">.</span><span class="s1">player</span><span class="s2">.</span><span class="s1">pages</span><span class="s2">.</span><span class="s1">InteractiveCustomUIPage</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">hypixel</span><span class="s2">.</span><span class="s1">hytale</span><span class="s2">.</span><span class="s1">server</span><span class="s2">.</span><span class="s1">core</span><span class="s2">.</span><span class="s1">ui</span><span class="s2">.</span><span class="s1">builder</span><span class="s2">.</span><span class="s1">EventData</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">hypixel</span><span class="s2">.</span><span class="s1">hytale</span><span class="s2">.</span><span class="s1">server</span><span class="s2">.</span><span class="s1">core</span><span class="s2">.</span><span class="s1">ui</span><span class="s2">.</span><span class="s1">builder</span><span class="s2">.</span><span class="s1">UICommandBuilder</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">hypixel</span><span class="s2">.</span><span class="s1">hytale</span><span class="s2">.</span><span class="s1">server</span><span class="s2">.</span><span class="s1">core</span><span class="s2">.</span><span class="s1">ui</span><span class="s2">.</span><span class="s1">builder</span><span class="s2">.</span><span class="s1">UIEventBuilder</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">hypixel</span><span class="s2">.</span><span class="s1">hytale</span><span class="s2">.</span><span class="s1">server</span><span class="s2">.</span><span class="s1">core</span><span class="s2">.</span><span class="s1">universe</span><span class="s2">.</span><span class="s1">PlayerRef</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">hypixel</span><span class="s2">.</span><span class="s1">hytale</span><span class="s2">.</span><span class="s1">server</span><span class="s2">.</span><span class="s1">core</span><span class="s2">.</span><span class="s1">universe</span><span class="s2">.</span><span class="s1">world</span><span class="s2">.</span><span class="s1">storage</span><span class="s2">.</span><span class="s1">EntityStore</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">javax</span><span class="s2">.</span><span class="s1">annotation</span><span class="s2">.</span><span class="s1">Nonnull</span><span class="s2">;</span>
+
+<span class="s0">public class </span><span class="s1">RpProfileInteraction </span><span class="s0">extends </span><span class="s1">InteractiveCustomUIPage</span><span class="s2">&lt;</span><span class="s1">RpProfileInteraction</span><span class="s2">.</span><span class="s1">CharacterName</span><span class="s2">&gt; {</span>
+
+    <span class="s0">public static class </span><span class="s1">CharacterName </span><span class="s2">{</span>
+        <span class="s0">public </span><span class="s1">String playerName</span><span class="s2">;</span>
+
+        <span class="s0">public static final </span><span class="s1">BuilderCodec</span><span class="s2">&lt;</span><span class="s1">CharacterName</span><span class="s2">&gt; </span><span class="s1">CODEC </span><span class="s2">=</span>
+                <span class="s1">BuilderCodec</span><span class="s2">.</span><span class="s1">builder</span><span class="s2">(</span><span class="s1">CharacterName</span><span class="s2">.</span><span class="s0">class</span><span class="s2">, </span><span class="s1">CharacterName::</span><span class="s0">new</span><span class="s2">)</span>
+                        <span class="s2">.</span><span class="s1">append</span><span class="s2">(</span>
+                                <span class="s0">new </span><span class="s1">KeyedCodec</span><span class="s2">&lt;&gt;(</span><span class="s3">&quot;@PlayerName&quot;</span><span class="s2">, </span><span class="s1">Codec</span><span class="s2">.</span><span class="s1">STRING</span><span class="s2">),</span>
+                                <span class="s2">(</span><span class="s1">CharacterName obj</span><span class="s2">, </span><span class="s1">String val</span><span class="s2">) </span><span class="s1">-&gt; obj</span><span class="s2">.</span><span class="s1">playerName </span><span class="s2">= </span><span class="s1">val</span><span class="s2">,</span>
+                                <span class="s2">(</span><span class="s1">CharacterName obj</span><span class="s2">) </span><span class="s1">-&gt; obj</span><span class="s2">.</span><span class="s1">playerName</span>
+                        <span class="s2">)</span>
+                        <span class="s2">.</span><span class="s1">add</span><span class="s2">()</span>
+                        <span class="s2">.</span><span class="s1">build</span><span class="s2">();</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public </span><span class="s1">RpProfileInteraction</span><span class="s2">(</span><span class="s1">@Nonnull PlayerRef playerRef</span><span class="s2">) {</span>
+        <span class="s4">// Pass the CODEC to the parent class</span>
+        <span class="s0">super</span><span class="s2">(</span><span class="s1">playerRef</span><span class="s2">, </span><span class="s1">CustomPageLifetime</span><span class="s2">.</span><span class="s1">CanDismissOrCloseThroughInteraction</span><span class="s2">, </span><span class="s1">CharacterName</span><span class="s2">.</span><span class="s1">CODEC</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s1">@Override</span>
+    <span class="s0">public void </span><span class="s1">build</span><span class="s2">(</span>
+            <span class="s1">@Nonnull Ref</span><span class="s2">&lt;</span><span class="s1">EntityStore</span><span class="s2">&gt; </span><span class="s1">ref</span><span class="s2">,</span>
+            <span class="s1">@Nonnull UICommandBuilder cmd</span><span class="s2">,</span>
+            <span class="s1">@Nonnull UIEventBuilder evt</span><span class="s2">,</span>
+            <span class="s1">@Nonnull Store</span><span class="s2">&lt;</span><span class="s1">EntityStore</span><span class="s2">&gt; </span><span class="s1">store</span>
+    <span class="s2">) {</span>
+        <span class="s4">// Load the UI file</span>
+        <span class="s1">cmd</span><span class="s2">.</span><span class="s1">append</span><span class="s2">(</span><span class="s3">&quot;Pages/RpProfile.ui&quot;</span><span class="s2">);</span>
+
+        <span class="s4">// Bind the button click event</span>
+        <span class="s4">// When #GreetButton is clicked:</span>
+        <span class="s4">// - Read the value from #NameInput.Value</span>
+        <span class="s4">// - Put it in &quot;@PlayerName&quot; (which maps to GreetEventData.playerName)</span>
+        <span class="s1">evt</span><span class="s2">.</span><span class="s1">addEventBinding</span><span class="s2">(</span>
+                <span class="s1">CustomUIEventBindingType</span><span class="s2">.</span><span class="s1">Activating</span><span class="s2">,</span>
+                <span class="s3">&quot;#GreetButton&quot;</span><span class="s2">,</span>
+                <span class="s0">new </span><span class="s1">EventData</span><span class="s2">().</span><span class="s1">append</span><span class="s2">(</span><span class="s3">&quot;@PlayerName&quot;</span><span class="s2">, </span><span class="s3">&quot;#NameInput.Value&quot;</span><span class="s2">)</span>
+        <span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s1">@Override</span>
+    <span class="s0">public void </span><span class="s1">handleDataEvent</span><span class="s2">(</span>
+            <span class="s1">@Nonnull Ref</span><span class="s2">&lt;</span><span class="s1">EntityStore</span><span class="s2">&gt; </span><span class="s1">ref</span><span class="s2">,</span>
+            <span class="s1">@Nonnull Store</span><span class="s2">&lt;</span><span class="s1">EntityStore</span><span class="s2">&gt; </span><span class="s1">store</span><span class="s2">,</span>
+            <span class="s1">@Nonnull CharacterName data</span>
+    <span class="s2">) {</span>
+        <span class="s4">// Get the player component</span>
+        <span class="s1">Player player </span><span class="s2">= </span><span class="s1">store</span><span class="s2">.</span><span class="s1">getComponent</span><span class="s2">(</span><span class="s1">ref</span><span class="s2">, </span><span class="s1">Player</span><span class="s2">.</span><span class="s1">getComponentType</span><span class="s2">());</span>
+        <span class="s4">// Use the data from the form</span>
+        <span class="s1">String name </span><span class="s2">= </span><span class="s1">data</span><span class="s2">.</span><span class="s1">playerName </span><span class="s2">!= </span><span class="s0">null </span><span class="s2">&amp;&amp; !</span><span class="s1">data</span><span class="s2">.</span><span class="s1">playerName</span><span class="s2">.</span><span class="s1">isEmpty</span><span class="s2">() </span><span class="s4">// != is &quot;~=&quot; from Roblox Lua. &amp;&amp; is &quot;and&quot;</span>
+                <span class="s2">? </span><span class="s1">data</span><span class="s2">.</span><span class="s1">playerName</span>
+                <span class="s2">: </span><span class="s3">&quot;Stranger&quot;</span><span class="s2">;</span>
+
+        <span class="s4">// Send a greeting message</span>
+        <span class="s1">playerRef</span><span class="s2">.</span><span class="s1">sendMessage</span><span class="s2">(</span><span class="s1">Message</span><span class="s2">.</span><span class="s1">raw</span><span class="s2">(</span><span class="s3">&quot;Hello, &quot; </span><span class="s2">+ </span><span class="s1">name </span><span class="s2">+ </span><span class="s3">&quot;!&quot;</span><span class="s2">));</span>
+
+        <span class="s4">// Gather the data here and then send it to the server. Somehow.</span>
+        <span class="s0">class </span><span class="s1">ProfileData </span><span class="s2">{</span>
+            <span class="s1">String title</span><span class="s2">;</span>
+            <span class="s1">String name</span><span class="s2">;</span>
+            <span class="s1">String occupation</span><span class="s2">;</span>
+            <span class="s1">String backstory</span><span class="s2">;</span>
+        <span class="s2">}</span>
+
+        <span class="s4">// Close the UI</span>
+        <span class="s1">player</span><span class="s2">.</span><span class="s1">getPageManager</span><span class="s2">().</span><span class="s1">setPage</span><span class="s2">(</span><span class="s1">ref</span><span class="s2">, </span><span class="s1">store</span><span class="s2">, </span><span class="s1">Page</span><span class="s2">.</span><span class="s1">None</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+<span class="s2">}</span></pre>
+</body>
+</html>

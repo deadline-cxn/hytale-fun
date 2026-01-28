@@ -1,0 +1,49 @@
+// Empty container
+
+@ButtonStyle = TextButtonStyle(
+    Default: (Background: #3a7bd5, LabelStyle: (FontSize: 16, TextColor: #ffffff, RenderBold: true, HorizontalAlignment: Center, VerticalAlignment: Center)),
+    Hovered: (Background: #4a8be5, LabelStyle: (FontSize: 16, TextColor: #ffffff, RenderBold: true, HorizontalAlignment: Center, VerticalAlignment: Center)),
+    Pressed: (Background: #2a6bc5, LabelStyle: (FontSize: 16, TextColor: #ffffff, RenderBold: true, HorizontalAlignment: Center, VerticalAlignment: Center))
+);
+
+Group {
+    Anchor: (Width: 400, Height: 500);
+    Background: #1a1a2e(0.95);
+    LayoutMode: Top;
+    Padding: (Full: 10);
+
+    Label #Title {
+        Text: "About this Mod";
+        Anchor: (Height: 40);
+        Style: (FontSize: 24, TextColor: #ffffff, HorizontalAlignment: Center);
+    }
+
+    Group { Anchor: (Height: 10); }
+
+    Label #Prompt {
+        Text: "Introduced the Updates/Changelogs list.";
+        Anchor: (Height: 25);
+        Style: (FontSize: 14, TextColor: #cccccc, HorizontalAlignment: Center);
+    }
+
+    Group { Anchor: (Height: 10); }
+
+    TextButton #CloseButton {
+        Anchor: (Height: 45);
+        Text: "Acknowledge and close";
+        Style: @ButtonStyle;
+    }
+}
+
+// BasicCustomUIPage is a simple UI with no event handling.
+// PlayerRef is who sees the UI.
+// CustomPageLifetime determines when the player can close it.
+    // CantClose means the player can't close it.
+    // CanDismiss relies on the escape key to close it.
+    // CanDismissOrCloseThroughInteraction uses the above plus external clicks.
+// build() is called once, and is where system loads the UI file.
+
+// $C.@TextField is text input imported from Common.ui.
+// TextButtons are clickable buttons built-in.
+// #NameInput is an ID to reference in Java.
+// $C = "../Common.ui" is an import statement for custom components.

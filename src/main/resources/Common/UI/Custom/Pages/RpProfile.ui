@@ -1,0 +1,82 @@
+// Empty container
+$C = "../Common.ui";
+
+@GreetButtonStyle = TextButtonStyle(
+    Default: (Background: #3a7bd5, LabelStyle: (FontSize: 16, TextColor: #ffffff, RenderBold: true, HorizontalAlignment: Center, VerticalAlignment: Center)),
+    Hovered: (Background: #4a8be5, LabelStyle: (FontSize: 16, TextColor: #ffffff, RenderBold: true, HorizontalAlignment: Center, VerticalAlignment: Center)),
+    Pressed: (Background: #2a6bc5, LabelStyle: (FontSize: 16, TextColor: #ffffff, RenderBold: true, HorizontalAlignment: Center, VerticalAlignment: Center))
+);
+
+Group {
+    Anchor: (Width: 800, Height: 600);
+    Background: #1a1a2e(0.95);
+    LayoutMode: Top;
+    Padding: (Full: 10);
+
+    Label #Title {
+        Text: "Rp Profile";
+        Anchor: (Height: 40);
+        Style: (FontSize: 24, TextColor: #ffffff, HorizontalAlignment: Center);
+    }
+
+    Label #Subtitle {
+        Text: "There will be lots of options here later.";
+        Anchor: (Height: 25);
+        Style: (FontSize: 14, TextColor: #888888, HorizontalAlignment: Center);
+    }
+
+    Group { Anchor: (Height: 10); }
+
+    //   Label #Prompt {
+    //       Text: "Enter your name:";
+    //       Anchor: (Height: 25);
+    //       Style: (FontSize: 16, TextColor: #cccccc);
+    //   }
+
+       $C.@TextField #Titles {
+           Anchor: (Height: 40);
+           PlaceholderText: "Character's titles...";
+       }
+
+Group { Anchor: (Height: 10); }
+
+       $C.@TextField #NameInput {
+           Anchor: (Height: 40);
+           PlaceholderText: "Character's name...";
+       }
+
+Group { Anchor: (Height: 10); }
+
+       $C.@TextField #OccupationInput {
+           Anchor: (Height: 40);
+           PlaceholderText: "Character's hobby or job...";
+       }
+
+    Group { Anchor: (Height: 10); }
+
+       $C.@TextField #AboutPage {
+        Anchor: (Height: 300);
+        PlaceholderText: <h1>"Character's backstory..."</h1>; // Only edit to this document. Delete HTML tags if errors.
+       }
+
+    Group { Anchor: (Height: 10); }
+
+    TextButton #GreetButton {
+        Anchor: (Height: 45);
+        Text: "Update Rp Profile";
+        Style: @GreetButtonStyle;
+    }
+}
+
+// BasicCustomUIPage is a simple UI with no event handling.
+// PlayerRef is who sees the UI.
+// CustomPageLifetime determines when the player can close it.
+    // CantClose means the player can't close it.
+    // CanDismiss relies on the escape key to close it.
+    // CanDismissOrCloseThroughInteraction uses the above plus external clicks.
+// build() is called once, and is where system loads the UI file.
+
+// $C.@TextField is text input imported from Common.ui.
+// TextButtons are clickable buttons built-in.
+// #NameInput is an ID to reference in Java.
+// $C = "../Common.ui" is an import statement for custom components.
